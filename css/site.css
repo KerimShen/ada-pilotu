@@ -1,0 +1,75 @@
+/* yalnız internet sitesi: ana ekrana ekleme penceresi */
+#ekle:not(.var) {
+  display: none;
+}
+#ekleP {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: #0b1a22d9;
+  color: #17303d;
+  font:
+    600 17px/1.35 'Saira Semi Condensed',
+    sans-serif;
+}
+#ekleP > div {
+  max-width: 440px;
+  margin: auto;
+  padding: 16px 20px 18px;
+  border-radius: 16px;
+  background: #fff6e5;
+}
+#ekleP h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+#ekleP ol {
+  margin: 0;
+  padding-left: 24px;
+}
+#ekleP li {
+  margin: 5px 0;
+}
+#ekleP small {
+  font-size: 14px;
+}
+#ekleP p {
+  margin: 8px 0 12px;
+}
+#ekleP svg {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+  fill: none;
+  stroke: #1677e0;
+  stroke-width: 2;
+}
+#ekleP button {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #17303d;
+  color: #fff;
+  font: inherit;
+}
+#ekleP .kur {
+  margin-bottom: 8px;
+  background: #d3301f;
+}
+#ekle {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: #17303dd9;
+  color: #fff;
+  font:
+    600 15px/1 'Saira Semi Condensed',
+    sans-serif;
+}
