@@ -260,12 +260,14 @@ const sehirAc = gun => {
   const bm = new T.MeshLambertMaterial(
       gun
         ? { vertexColors: true, map: pencereD(true) }
-        : { vertexColors: true, emissive: 0xffffff, emissiveMap: pencereD() },
+        : { vertexColors: true, map: pencereD(true), emissive: 0xffffff, emissiveMap: pencereD() },
     ),
     ym = new T.MeshLambertMaterial(
       gun ? { map: yerD(false) } : { map: yerD(false), emissive: 0xffffff, emissiveMap: yerD(true) },
     );
+  /* geceleyin camlar hep görünür: elektrik kesilince de binalar düz kutuya dönmez */
   if (gun) bm.color.setRGB(1.55, 1.5, 1.4);
+  else bm.color.setRGB(1.2, 1.2, 1.25);
   /* zemin */
   const zg = new T.PlaneGeometry(2 * TG, 2 * TG, 46, 46).rotateX(-Math.PI / 2),
     p = zg.attributes.position;
