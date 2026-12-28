@@ -181,6 +181,14 @@ const pointer = (q, col) => {
   g.stroke();
   g.restore();
 };
+/* koyu kenarlı yazı; gölge bulanıklığı telefonda pahalı */
+const yaz = (m, x, y) => {
+  oc.lineWidth = 3;
+  oc.lineJoin = 'round';
+  oc.strokeStyle = '#17303d';
+  oc.strokeText(m, x, y);
+  oc.fillText(m, x, y);
+};
 const overlay = () => {
   const g = oc,
     k = $('over').width / W;
@@ -226,10 +234,7 @@ const overlay = () => {
         g.fillStyle = '#fff';
         g.font = '800 15px "Saira Semi Condensed",sans-serif';
         g.textAlign = 'center';
-        g.shadowColor = '#17303d';
-        g.shadowBlur = 4;
-        g.fillText('Bırak!', q0.x, q0.y - 32);
-        g.shadowBlur = 0;
+        yaz('Bırak!', q0.x, q0.y - 32);
       }
     }
   }
@@ -347,10 +352,7 @@ const overlay = () => {
     }
     if (sel) {
       g.fillStyle = '#fff';
-      g.shadowColor = '#17303d';
-      g.shadowBlur = 4;
-      g.fillText(`${o.n} ${Math.round(d * 3)} m`, x, Math.min(H - 46, y + s + 16));
-      g.shadowBlur = 0;
+      yaz(`${o.n} ${Math.round(d * 3)} m`, x, Math.min(H - 46, y + s + 16));
       if (wp().mt) {
         const t = clamp(S.lt / lockT(wp()), 0, 1),
           r = s + 10 + (1 - t) * 34;
@@ -398,7 +400,8 @@ const hud = dt => {
   overlay();
   $('hurt').style.opacity = S.hurt * 0.8;
   $('flash').style.opacity = flash;
-  $('lever').style.top = (1 - S.gas) * ($('gas').clientHeight - 36) + 'px';
+  if (!gazH) gazH = $('gas').clientHeight - 36;
+  $('lever').style.transform = `translateY(${((1 - S.gas) * gazH).toFixed(1)}px)`;
   if ((hudT -= dt) > 0) return;
   hudT = 0.08;
   $('score').textContent = S.kind === 'free' ? 'Serbest' : S.score;
@@ -454,7 +457,7 @@ const adaGor = (k = cam) => {
     kure.radius = c.R * 1.25 + 120;
     g.visible = kesit.intersectsSphere(kure);
     if (!g.visible) continue;
-    const yakin = Math.hypot(c.x - k.position.x, c.z - k.position.z) < (ratio < 1.3 ? 1500 : 2300);
+    const yakin = Math.hypot(c.x - k.position.x, c.z - k.position.z) < (hafif ? 1000 : 2300);
     for (const m of g.children) if (m.isInstancedMesh) m.visible = yakin;
   }
 };

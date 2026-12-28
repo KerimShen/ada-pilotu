@@ -17,17 +17,18 @@ const store = {
     } catch (e) {}
   },
 };
-/* çizim kalitesi: hızlı olsun diye Android daha düşük çözünürlükte başlar, baslat.js uçarken ayarlar.
-   Zayıf telefonda kenar yumuşatma da kapalıdır. kal: bu telefonda en son yeten çözünürlük */
+/* çizim kalitesi: Android düşük çözünürlükte ve kenar yumuşatmasız başlar, gerisini hiz.js ayarlar.
+   kal: bu telefonda en son yeten çözünürlük, hafif: akıcı mod */
 const droid = /Android/.test(navigator.userAgent),
   zayif = droid && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4),
-  enCok = Math.min(devicePixelRatio || 1, zayif ? 1.25 : droid ? 1.6 : 2),
-  kal = +store.get('kal') || 0;
+  enCok = Math.min(devicePixelRatio || 1, zayif ? 1 : droid ? 1.35 : 2),
+  kal = +store.get('kal2') || 0;
+let hafif = false;
 let ren = null;
 try {
   ren = new T.WebGLRenderer({
     canvas: $('view'),
-    antialias: !(zayif || (droid && kal && kal < 1.2)),
+    antialias: !droid,
     powerPreference: 'high-performance',
   });
 } catch (e) {}

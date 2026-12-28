@@ -404,6 +404,7 @@ svg.i {
 }
 #acts .big,
 #acts .e,
+#acts #grf,
 #acts #inv {
   grid-column: 1/-1;
 }
@@ -994,7 +995,9 @@ button:focus-visible {
   font-size: min(38vh, 26vw);
   line-height: 1;
   color: #ff3b1f;
-  text-shadow: 0 0 18px #000, 0 3px 0 #3a0a04;
+  text-shadow:
+    0 0 18px #000,
+    0 3px 0 #3a0a04;
 }
 #boss.kac {
   font-size: 21px;
@@ -1134,4 +1137,22 @@ button:focus-visible {
 .dik #menu,
 .dik #sheet {
   touch-action: pan-x pan-y;
+}
+/* her karede oynayan parçalar kendi katmanında: yanındaki yazılar yeniden boyanmaz */
+#pad,
+#knob,
+#lever,
+#flash,
+#hurt {
+  will-change: transform, opacity;
+}
+#lever {
+  top: 0;
+}
+#tani {
+  display: block;
+  max-width: 44ch;
+  margin-top: 6px;
+  color: #fff;
+  opacity: 0.85;
 }

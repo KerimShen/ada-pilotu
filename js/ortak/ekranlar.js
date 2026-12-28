@@ -197,6 +197,9 @@ const show = (k, rec, best) => {
   jetUI();
   document.querySelectorAll('.m').forEach(b => (b.hidden = k !== 'menu'));
   document.querySelectorAll('.e').forEach(b => (b.hidden = k === 'menu'));
+  $('nxt').hidden = true;
+  $('grf').hidden = $('tani').hidden = k !== 'pause';
+  grfUI();
   $('barT').textContent = S.kind === 'ring' ? 'Yakıt' : 'Can';
   if (k === 'menu') {
     $('ttl').textContent = 'Ada Pilotu';

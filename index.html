@@ -16,7 +16,7 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigato
   document.write('<link rel="manifest" href="manifest.json">');
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
-<link href="css/oyun.css?v=3" rel="stylesheet"><link href="css/site.css?v=3" rel="stylesheet">
+<link href="css/oyun.css?v=4" rel="stylesheet"><link href="css/site.css?v=4" rel="stylesheet">
 </head><body>
 <div id="app">
 <canvas id="view"></canvas><canvas id="over"></canvas><div id="hurt"></div><div id="flash"></div>
@@ -37,17 +37,17 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigato
   <div id="gas"><div id="lever">Gaz</div></div>
 </div>
 <div id="kart" hidden></div>
-<div id="menu"><div id="left"><div><div id="head"><h1 id="ttl">Ada Pilotu</h1><span id="gold" class="gold"></span><button id="akt" class="m">Kaydı aktar</button><span id="res" hidden></span></div><p id="txt">Yükleniyor…</p></div>
+<div id="menu"><div id="left"><div><div id="head"><h1 id="ttl">Ada Pilotu</h1><span id="gold" class="gold"></span><button id="akt" class="m">Kaydı aktar</button><span id="res" hidden></span></div><p id="txt">Yükleniyor…</p><small id="tani" hidden></small></div>
    <div id="pick" hidden><button id="prev" aria-label="Önceki uçak"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
    <div id="info"><div><b id="jn"></b><span id="jd"></span></div><div id="jw"></div><div id="stats"></div></div>
    <button id="buy"></button><button id="next" aria-label="Sonraki uçak"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div id="acts" hidden><button class="r m big" id="mMis">Görevler</button><button class="m s" data-m="air" id="mAir">Hava savaşı</button><button class="m s" data-m="base" id="mBase">Üs vurma</button><button class="m s" data-m="ring" id="mRing">Halka turu</button><button class="m s" data-m="free" id="mFree">Serbest uçuş</button>
-  <button class="r e" id="go">Devam et</button><button class="r e" id="nxt" hidden>Sonraki göreve geç</button><button class="e" id="back">Ana menü</button><button id="fuz"></button><button id="inv"></button><button class="m" id="ans">Ansiklopedi</button></div>
+  <button class="r e" id="go">Devam et</button><button class="r e" id="nxt" hidden>Sonraki göreve geç</button><button class="e" id="back">Ana menü</button><button id="fuz"></button><button id="inv"></button><button class="e" id="grf"></button><button class="m" id="ans">Ansiklopedi</button></div>
   <div id="sheet" hidden><header><h2 id="shT"></h2><span id="shG" class="gold"></span><button class="q" id="shX">Kapat</button></header><div id="cards"></div></div></div>
 </div>
 <script src="js/three.min.js"></script>
-<script src="js/ortak/temel.js?v=3"></script>
-<script src="js/site/once.js?v=3"></script>
+<script src="js/ortak/temel.js?v=4"></script>
+<script src="js/site/once.js?v=4"></script>
 <script>
 /* Dosyalar bu sırayla çalışır ve aynı adları paylaşır; sıra önemli.
    Çizim motoru açılmazsa (temel.js) hiçbiri yüklenmez. */
@@ -69,10 +69,10 @@ if (ren)
     'gorevler/final-sahne', 'gorevler/final',
     'ortak/kartlar', 'ortak/aktar',
     // ortak: ekran, kontrol, döngü
-    'ortak/ekranlar', 'ortak/kontroller', 'ortak/ses', 'ortak/fizik', 'ortak/cizim', 'ortak/baslat', 'site/sonra',
+    'ortak/ekranlar', 'ortak/kontroller', 'ortak/ses', 'ortak/fizik', 'ortak/cizim', 'ortak/hiz', 'ortak/baslat', 'site/sonra',
   ]) {
     const s = document.createElement('script');
-    s.src = 'js/' + f + '.js?v=3';
+    s.src = 'js/' + f + '.js?v=4';
     s.async = false;
     s.onerror = openFail;
     document.body.append(s);

@@ -113,41 +113,12 @@ const end = () => {
   show('over', rec, Math.max(b, S.score));
 };
 
-let last = 0,
-  slow = 0;
-/* kasınca çözünürlüğü düşürür. İki kez düşürmek işe yaramadıysa (pil tasarrufu gibi) geri alır ve bırakır */
-const HZ = { t: 0, onc: 0, bos: 0, ilk: 0, dur: false };
-const hizBak = raw => {
-  if (raw >= 0.2 || document.hidden) {
-    HZ.t = slow = 0;
-    return;
-  }
-  HZ.t += raw;
-  if (HZ.dur || HZ.t < 1) return;
-  slow = slow ? lerp(slow, raw, 0.05) : raw;
-  if (HZ.t < 2.5) return;
-  if (HZ.onc) {
-    HZ.bos = slow > HZ.onc * 0.93 ? HZ.bos + 1 : 0;
-    HZ.onc = 0;
-    if (HZ.bos > 1) {
-      ratio = HZ.ilk;
-      HZ.dur = true;
-      size();
-      store.set('kal', ratio.toFixed(2));
-      return;
-    }
-  }
-  if (slow > 0.0215 && ratio > 0.6) {
-    if (!HZ.bos) HZ.ilk = ratio;
-    HZ.onc = slow;
-    ratio = Math.max(0.6, ratio * (slow > 0.032 ? 0.72 : 0.85));
-    HZ.t = slow = 0;
-    size();
-    store.set('kal', ratio.toFixed(2));
-  }
-};
+let last = 0;
 const frame = now => {
   requestAnimationFrame(frame);
+  if (kareAtla(now)) return;
+  HZ.son = now;
+  const bas = performance.now();
   boyutBak();
   const raw = (now - last) / 1000;
   last = now;
@@ -163,7 +134,10 @@ const frame = now => {
   /* açık sayfanın arkası çizilmez: liste rahat kayar */
   if (S.mode !== 'fly' && !$('sheet').hidden) return;
   draw(paused ? 0 : dt);
-  if (S.mode === 'fly' && !paused) hud(dt);
+  if (S.mode === 'fly' && !paused) {
+    hud(dt);
+    HZ.is = lerp(HZ.is, (performance.now() - bas) / 1000, 0.05);
+  }
 };
 
 /* Yeni sürüm gelince aynı görev, aynı dalga ve skorla duraklatılmış açılır */

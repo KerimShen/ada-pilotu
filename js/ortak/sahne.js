@@ -16,7 +16,8 @@ let W = 1,
   rot = false,
   olcek = 1,
   sonW = 0,
-  sonH = 0;
+  sonH = 0,
+  gazH = 0; /* gaz kolunun yolu, HUD görününce ölçülür */
 /* tarayıcı çubukları ekranı kısaltınca arayüz bu yüksekliğe göre çizilip küçültülür */
 const MINH = 350;
 const size = () => {
@@ -26,6 +27,7 @@ const size = () => {
   if (!w || !h) return;
   sonW = w;
   sonH = h;
+  gazH = 0;
   rot = h > w;
   olcek = Math.min(1, (rot ? w : h) / MINH);
   W = Math.round((rot ? h : w) / olcek);
@@ -38,7 +40,7 @@ const size = () => {
   ren.setPixelRatio(ratio);
   ren.setSize(W, H, false);
   const o = $('over'),
-    k = Math.min(enCok, Math.max(1, ratio));
+    k = hafif ? 1 : Math.min(devicePixelRatio || 1, 2, Math.max(1, ratio));
   o.width = W * k;
   o.height = H * k;
   cam.aspect = W / H;

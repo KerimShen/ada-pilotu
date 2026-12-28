@@ -1,9 +1,9 @@
 /* Bulutlar ve parçacıklar: duman, kıvılcım, patlama. */
 const cloudM = new T.MeshLambertMaterial({ color: 0xffffff, emissive: 0x7a5548, emissiveIntensity: 0.7 });
-const cloudG = [0, 1, 2].map(k =>
+const bulutG = (k, d) =>
   merge(
     [0, 1, 2, 3, 4].map(q => [
-      new T.IcosahedronGeometry(1, 2),
+      new T.IcosahedronGeometry(1, d),
       0xffffff,
       M(
         (q - 2) * 20 + rnd(q, k, 1) * 8,
@@ -17,8 +17,8 @@ const cloudG = [0, 1, 2].map(k =>
         18 - Math.abs(q - 2) * 4,
       ),
     ]),
-  ),
-);
+  );
+const cloudG = [0, 1, 2].map(k => bulutG(k, 2));
 const clouds = [...Array(26)].map((_, q) => {
   const m = new T.Mesh(cloudG[q % 3], cloudM);
   m.position.set((rnd(q, 1, 1) - 0.5) * 4000, 230 + rnd(q, 2, 2) * 230, (rnd(q, 3, 3) - 0.5) * 4000);
@@ -70,7 +70,7 @@ const burst = (v, n, cols, f) => {
   while (n--) puff(v.x, v.y, v.z, cols[n % cols.length], 1.6, 1.1, R1(f), R1(f) + f * 0.25, R1(f), 0, -30);
 };
 const blast = (v, k = 1, wet) => {
-  const n = (26 * k) | 0;
+  const n = (26 * k * (hafif ? 0.6 : 1)) | 0;
   for (let i = 0; i < n; i++)
     puff(
       v.x + R1(5 * k),
