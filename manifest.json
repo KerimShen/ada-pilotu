@@ -1,0 +1,23 @@
+{
+  "name": "Ada Pilotu",
+  "short_name": "Ada Pilotu",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1a22",
+  "theme_color": "#0b1a22",
+  "icons": [
+    {
+      "src": "simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
