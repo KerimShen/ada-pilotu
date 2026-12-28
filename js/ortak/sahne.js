@@ -9,7 +9,8 @@ scene.add(hemiL);
 const sunL = new T.DirectionalLight(0xffdfae, 0.85);
 sunL.position.set(-0.7, 0.9, 0.25);
 scene.add(sunL);
-let ratio = Math.min(devicePixelRatio || 1, 2);
+/* geçen seferkinden biraz yukarıdan başlar ki düzelen telefon keskinliğini geri alsın */
+let ratio = kal ? Math.min(enCok, kal * 1.15) : enCok;
 let W = 1,
   H = 1,
   rot = false,
@@ -29,13 +30,15 @@ const size = () => {
   olcek = Math.min(1, (rot ? w : h) / MINH);
   W = Math.round((rot ? h : w) / olcek);
   H = Math.round((rot ? w : h) / olcek);
+  /* dik telefonda sayfalar döndürülmüştür: parmak yana gider, liste aşağı kayar (bkz. .dik) */
+  document.body.classList.toggle('dik', rot);
   s.width = W + 'px';
   s.height = H + 'px';
   s.transform = (rot ? `translateX(${w}px) rotate(90deg)` : '') + (olcek < 1 ? ` scale(${olcek})` : '') || 'none';
   ren.setPixelRatio(ratio);
   ren.setSize(W, H, false);
   const o = $('over'),
-    k = Math.min(devicePixelRatio || 1, 2);
+    k = Math.min(enCok, Math.max(1, ratio));
   o.width = W * k;
   o.height = H * k;
   cam.aspect = W / H;
@@ -66,6 +69,8 @@ const sky = new T.Mesh(
  c+=vec3(1.,.7,.35)*pow(a,14.)*.32;c=mix(c,vec3(1.,.97,.85),smoothstep(.9972,.9978,a)*(1.-f));c=mix(c,fr*(1.+h*.25),f*(1.-.35*h));gl_FragColor=vec4(c,1.);}`,
   }),
 );
+/* gök ve deniz en son çizilir: arkada kalan yerleri ekran kartını yormaz */
+sky.renderOrder = 2;
 scene.add(sky);
 const seaU = {
   t: { value: 0 },
@@ -92,6 +97,7 @@ const sea = new T.Mesh(
   }),
 );
 sea.rotation.x = -Math.PI / 2;
+sea.renderOrder = 1;
 scene.add(sea);
 
 /* gece görevi: gök, deniz, sis, ışık ve bulutlar */

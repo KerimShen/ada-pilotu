@@ -444,6 +444,20 @@ const hud = dt => {
 };
 const mx = new T.Matrix4(),
   ZERO = new T.Matrix4().makeScale(0, 0, 0);
+/* kameranın görmediği adalar hiç çizilmez; ağaçlar sisin içinde kaybolunca çizilmez */
+const kesit = new T.Frustum(),
+  kure = new T.Sphere();
+const adaGor = (k = cam) => {
+  kesit.setFromProjectionMatrix(mx.multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse));
+  for (const { c, g } of live.values()) {
+    kure.center.set(c.x, 40, c.z);
+    kure.radius = c.R * 1.25 + 120;
+    g.visible = kesit.intersectsSphere(kure);
+    if (!g.visible) continue;
+    const yakin = Math.hypot(c.x - k.position.x, c.z - k.position.z) < (ratio < 1.3 ? 1500 : 2300);
+    for (const m of g.children) if (m.isInstancedMesh) m.visible = yakin;
+  }
+};
 const draw = dt => {
   plane.position.copy(S.p);
   plane.rotation.set(S.pit, S.yaw, S.bank);
@@ -474,6 +488,7 @@ const draw = dt => {
   sea.position.set(cam.position.x, 0, cam.position.z);
   seaU.t.value = S.t % 2000;
   seaU.e.value.copy(cam.position);
+  adaGor();
   for (const c of clouds)
     for (const k of ['x', 'z']) {
       const d = c.position[k] - S.p[k];

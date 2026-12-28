@@ -1130,3 +1130,8 @@ button:focus-visible {
     transform: rotate(-360deg);
   }
 }
+/* dik telefonda oyun döndürülür; tarayıcı parmağın yönüne döndürülmemiş haliyle bakar */
+.dik #menu,
+.dik #sheet {
+  touch-action: pan-x pan-y;
+}

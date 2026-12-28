@@ -1186,6 +1186,8 @@ const baAyna = () => {
   ren.setViewport(x, y, w, h);
   const v = plane.visible;
   plane.visible = false;
+  baAyC.updateMatrixWorld();
+  adaGor(baAyC);
   ren.render(scene, baAyC);
   plane.visible = v;
   ren.setScissorTest(false);

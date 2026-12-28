@@ -189,6 +189,7 @@ const drop = g => {
     else if (m.geometry !== stripG && m.geometry !== baseG) m.geometry.dispose();
   });
 };
+let adaS = 0;
 const stream = all => {
   const ci = Math.round(S.p.x / CELL),
     cj = Math.round(S.p.z / CELL);
@@ -210,7 +211,8 @@ const stream = all => {
         best = c;
       }
     }
-  if (best) live.set(best.i + ',' + best.j, { c: best, g: build(best) });
+  /* uçarken ada kurma işi karelere yayılır: takılma olmasın */
+  if (best && (adaS = (adaS + 1) % 5) === 0) live.set(best.i + ',' + best.j, { c: best, g: build(best) });
   if (cells.size > 3000) cells.clear();
 };
 
