@@ -395,6 +395,25 @@ const overlay = () => {
 };
 let hudT = 0,
   starN = -1;
+/* silah tuşu: n kalan mermi, d sıradakinin dolma oranı (-1: dolacak bir şey yok). Halka dolunca mermi gelir,
+   tuş kısaca parlar. kim: yuvadaki silah değişince parlamasın */
+const TUS = {};
+const tus = (id, n, d, ek = '', kim = '', acik = false) => {
+  const b = $(id),
+    o = TUS[id] || (TUS[id] = { n, kim, t: 0 });
+  if (o.kim === kim && n === o.n + 1) o.t = 5;
+  else if (o.t > 0) o.t--;
+  o.n = n;
+  o.kim = kim;
+  if (d >= 0) b.style.setProperty('--le', clamp(d, 0, 1).toFixed(2));
+  b.className =
+    (b.classList.contains('isik') ? 'isik ' : '') +
+    'w' +
+    (n < 1 && !acik ? ' off' : '') +
+    (d >= 0 ? ' dol' : '') +
+    (o.t > 0 ? ' geldi' : '') +
+    ek;
+};
 const hud = dt => {
   drawPad();
   overlay();
@@ -426,21 +445,26 @@ const hud = dt => {
     starN = sk;
     $('fin').hidden = !!mission.whole || S.stars < passOf(S.kind) || S.stars === maxOf(S.kind) || !!S.dead;
   }
+  const w0 = wp(),
+    w1 = slots[1] && wp(1 - S.sl),
+    dolar = !mission || mission.reload > 0;
   $('bomN').textContent = 'Bomba ' + S.bm;
-  $('bom').className = ($('bom').classList.contains('isik') ? 'isik ' : '') + 'w' + (S.bm < 1 ? ' off' : '');
+  tus('bom', S.bm, S.bm < bombMax() && dolar ? S.br / B.rel : -1);
   $('sco').className = ($('sco').classList.contains('isik') ? 'isik ' : '') + 'w' + (S.scope ? ' on2' : '');
-  const lz = !!slots[S.sl].laz;
-  $('misN').textContent = lz ? 'Lazer' : slots[S.sl].a + ' ' + S.mis;
-  if (lz) $('mis').style.setProperty('--le', S.le.toFixed(3));
-  if (slots[1])
-    $('degN').textContent = slots[1 - S.sl].a + ' ' + (slots[1 - S.sl].laz ? '%' + Math.round(S.le * 100) : S.mis2);
-  $('mis').className =
-    ($('mis').classList.contains('isik') ? 'isik ' : '') +
-    'w' +
-    (lz ? ' laz' + (S.laz ? ' on' : S.le < 0.04 ? ' off' : '') : S.mis < 1 ? ' off' : '') +
-    (!lz && S.tg && S.lt >= lockT(wp()) ? ' lock' : '');
+  $('misN').textContent = w0.laz ? 'Lazer' : w0.a + ' ' + S.mis;
+  if (w0.laz) {
+    $('mis').style.setProperty('--le', S.le.toFixed(3));
+    $('mis').className =
+      ($('mis').classList.contains('isik') ? 'isik ' : '') + 'w laz' + (S.laz ? ' on' : S.le < 0.04 ? ' off' : '');
+  } else
+    tus('mis', S.mis, S.mis < w0.mc && dolar ? S.mr / w0.rel : -1, S.tg && S.lt >= lockT(w0) ? ' lock' : '', w0.id);
+  if (w1) {
+    $('degN').textContent = w1.a + ' ' + (w1.laz ? '%' + Math.round(S.le * 100) : S.mis2);
+    if (w1.laz) tus('deg', 1, S.le < 0.995 ? S.le : -1, ' mavi', w1.id);
+    else tus('deg', S.mis2, S.mis2 < w1.mc && dolar ? S.mr2 / w1.rel : -1, '', w1.id, true);
+  }
   $('flaN').textContent = 'Tuzak ' + S.fla;
-  $('fla').className = ($('fla').classList.contains('isik') ? 'isik ' : '') + 'w' + (S.fla < 1 ? ' off' : '');
+  tus('fla', S.fla, S.fla < 3 ? S.fr / 11 : -1);
   $('spd').textContent = Math.round(S.v * (J.prop ? 4 : 9));
   $('alt').textContent = Math.max(0, Math.round((S.p.y - GEAR - (S.ground ? 5.3 : 0)) * 3));
   map();

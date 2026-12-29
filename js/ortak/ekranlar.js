@@ -198,6 +198,8 @@ const show = (k, rec, best) => {
   document.querySelectorAll('.m').forEach(b => (b.hidden = k !== 'menu'));
   document.querySelectorAll('.e').forEach(b => (b.hidden = k === 'menu'));
   $('nxt').hidden = true;
+  $('go').classList.add('r');
+  $('go').style.order = '';
   $('grf').hidden = $('tani').hidden = k !== 'pause';
   grfUI();
   $('barT').textContent = S.kind === 'ring' ? 'Yakıt' : 'Can';
@@ -216,6 +218,11 @@ const show = (k, rec, best) => {
     const m1 = isM();
     const nx = m1 && nextM(S.kind);
     $('nxt').hidden = !(nx && openM(nx));
+    /* görev geçildiyse en üstte sonraki görev, altında sade tekrar oyna; geçilemediyse tekrar dene üstte */
+    const ileri = !$('nxt').hidden && S.won;
+    $('go').classList.toggle('r', !ileri);
+    $('nxt').classList.toggle('r', ileri);
+    $('go').style.order = ileri ? '' : -1;
     if (nx) $('nxt').textContent = ekE(mNo(nx)) + ' geç';
     $('txt').hidden = false;
     $('ttl').textContent = m1 ? (S.won ? 'Görev tamamlandı' : 'Görev başarısız') : rec ? 'Yeni rekor!' : 'Görev bitti';

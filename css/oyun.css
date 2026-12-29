@@ -251,7 +251,8 @@ svg.i {
 #mis.laz {
   border-color: #ffffff59;
 }
-#mis.laz::before {
+#mis.laz::before,
+.w.dol::before {
   content: '';
   position: absolute;
   inset: -9px;
@@ -259,6 +260,28 @@ svg.i {
   background: conic-gradient(#2fd0ff calc(var(--le, 1) * 360deg), #17303dcc 0);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+}
+/* füze, bomba ve tuzak: sıradakinin dolma halkası, dolunca bir tane gelir */
+.w.dol {
+  border-color: #ffffff59;
+}
+.w.dol::before {
+  inset: -8px;
+  background: conic-gradient(#ffd23f calc(var(--le, 0) * 360deg), #17303dcc 0);
+}
+.w.dol.mavi::before {
+  background: conic-gradient(#2fd0ff calc(var(--le, 0) * 360deg), #17303dcc 0);
+}
+/* boşken yazı söner ama halka parlak kalır */
+.w.off.dol {
+  opacity: 1;
+  background: #17303d8c;
+}
+.w.off.dol > * {
+  opacity: 0.55;
+}
+.w.geldi {
+  box-shadow: 0 0 0 7px #ffd23f;
 }
 #mis.laz.on {
   background: #0a7bff;
