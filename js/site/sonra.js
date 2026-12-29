@@ -60,7 +60,9 @@
     if (q.querySelector('.kur')) q.querySelector('.kur').onclick = kur;
     /* bu pencere açıkken adres kaydı da taşır: ana ekrana eklenen simge kayıtla açılır */
     if (ios && !ic) {
-      const o = JSON.parse(atob(aktYaz().split('.')[1]));
+      /* diğer kayıt yuvaları da taşınır */
+      const o = aktTopla();
+      for (const k of ['yuva', ...YUVA.map(n => 'yuva-' + n)]) if (store.get(k)) o[k] = store.get(k);
       history.replaceState(
         null,
         '',

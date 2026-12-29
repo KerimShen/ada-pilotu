@@ -22,47 +22,34 @@ const ready = () => {
   sheet('mar');
   return false;
 };
-/* Zor'da geçilen görevin rozeti */
+/* Zor kaydın kurukafalı rozeti */
 const KURU =
   '<span class="kuru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 00-8 8c0 2.8 1.4 5 3.5 6.3V20a1 1 0 001 1h7a1 1 0 001-1v-2.7C18.6 16 20 13.8 20 11a8 8 0 00-8-8z"/><circle cx="8.8" cy="11.5" r="2"/><circle cx="15.2" cy="11.5" r="2"/><path class="d" d="M10.5 18v3M13.5 18v3"/></svg>Zor</span>';
+let shK = '';
 const sheet = k => {
   $('sheet').hidden = false;
+  shK = k;
   $('sheet').scrollTop = 0;
   $('shG').textContent = fmt(gold);
-  $('cards').className = k === 'mis' || k === 'akt' ? 'one' : k === 'ans' ? 'ans' : k === 'mar' ? 'mar ' + marT : '';
+  $('cards').className = { mis: 'one', akt: 'one', yuva: 'uc3', zor: 'uc3', ans: 'ans', mar: 'mar ' + marT }[k] || '';
   if (k === 'ans') ansCiz();
+  else if (k === 'yuva') yuvaCiz();
   else if (k === 'akt') aktCiz();
+  else if (k === 'zor') zorCiz();
   else if (k === 'mar') marCiz();
   else {
-    /* zorluk tuşları başlığın yanında durur */
-    $('shT').innerHTML =
-      `Görevler<div class="tabs" role="radiogroup" aria-label="Zorluk">${ZORLUK.map((z, i) => `<button role="radio" data-z="${i}" aria-checked="${i === zorSec}">${z.ad}</button>`).join('')}</div>`;
-    $('shT')
-      .querySelectorAll('[data-z]')
-      .forEach(
-        b =>
-          (b.onclick = () => {
-            audio();
-            const y = $('sheet').scrollTop;
-            zorSec = +b.dataset.z;
-            store.set('zor', zorSec);
-            sheet('mis');
-            $('sheet').scrollTop = y;
-          }),
-      );
+    $('shT').innerHTML = `Görevler <small>Kayıt ${yuvaNo}, ${ZORLUK[zorSec].ad}</small>`;
     const alt = ZORLUK[zorSec].alt;
     const li = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
-    $('cards').innerHTML =
-      `<p class="not">${ZORLUK[zorSec].d}${alt > 1 ? ` Altın %${Math.round((alt - 1) * 100)} fazla.` : ''}</p>` +
-      Object.entries(MIS)
-        .map(([k, q]) => {
-          const lock = !openM(k),
-            b = bestStars(k),
-            max = maxOf(k),
-            won = b >= passOf(k);
-          return `<div class="c"><div><b>Görev ${mNo(k)}: ${q.n}</b> ${starRow(b, max)}${+store.get('zr-' + k) > 1 ? KURU : ''}${lock ? '' : li(q.g)}</div><div>${lock ? '' : q.h + li(q.e)}</div><div><span class="gold">${fmt((won ? q.again : q.first) * alt)} ödül${ODS[k] && !own.has(ODS[k]) ? ' + ' + silah(ODS[k]).n : ''}</span><br>${lock ? `Açmak için ${ekD(mNo(k) - 1)} en az ${passOf(Object.keys(MIS)[mNo(k) - 2])} yıldız al` : b >= max ? (max > 1 ? max + ' yıldızla tamamlandı' : 'Tamamlandı') : won ? `${max}. yıldıza ilk seferde ${fmt(q.third * alt)} daha` : 'Uçağın: ' + J.n + (has() ? '' : ' (kilitli)')}</div><button id="${k}go" ${lock ? 'disabled' : ''}>${lock ? 'Kilitli' : 'Göreve çık'}</button></div>`;
-        })
-        .join('');
+    $('cards').innerHTML = Object.entries(MIS)
+      .map(([k, q]) => {
+        const lock = !openM(k),
+          b = bestStars(k),
+          max = maxOf(k),
+          won = b >= passOf(k);
+        return `<div class="c"><div><b>Görev ${mNo(k)}: ${q.n}</b> ${starRow(b, max)}${lock ? '' : li(q.g)}</div><div>${lock ? '' : q.h + li(q.e)}</div><div><span class="gold">${fmt((won ? q.again : q.first) * alt)} ödül${ODS[k] && !own.has(ODS[k]) ? ' + ' + silah(ODS[k]).n : ''}</span><br>${lock ? `Açmak için ${ekD(mNo(k) - 1)} en az ${passOf(Object.keys(MIS)[mNo(k) - 2])} yıldız al` : b >= max ? (max > 1 ? max + ' yıldızla tamamlandı' : 'Tamamlandı') : won ? `${max}. yıldıza ilk seferde ${fmt(q.third * alt)} daha` : 'Uçağın: ' + J.n + (has() ? '' : ' (kilitli)')}</div><button id="${k}go" ${lock ? 'disabled' : ''}>${lock ? 'Kilitli' : 'Göreve çık'}</button></div>`;
+      })
+      .join('');
     for (const k in MIS)
       $(k + 'go').onclick = () => {
         audio();
@@ -71,6 +58,25 @@ const sheet = k => {
         start(k);
       };
   }
+};
+/* yeni kaydın zorluğu: bir kez seçilir, o kayıttaki bütün görevler o zorlukta oynanır */
+const zorCiz = () => {
+  $('shT').textContent = `Kayıt ${yuvaNo}: zorluk seç`;
+  $('cards').innerHTML = ZORLUK.map(
+    (z, i) =>
+      `<div class="c zk"><b>${z.ad}</b><p>${z.d}</p><span class="gold">${i ? `%${Math.round((z.alt - 1) * 100)} fazla altın` : 'Normal altın'}</span><button data-z="${i}">Seç</button></div>`,
+  ).join('');
+  $('cards')
+    .querySelectorAll('.zk')
+    .forEach(
+      (c, i) =>
+        (c.onclick = () => {
+          audio();
+          zorSec = i;
+          store.set('zor', i);
+          sheet('mis');
+        }),
+    );
 };
 $('fin').onclick = () => {
   if (S.mode === 'fly' && S.stars >= passOf(S.kind) && !S.dead && !(mission && mission.whole)) end();
@@ -81,9 +87,11 @@ $('nxt').onclick = () => {
   full();
   start(nextM(S.kind));
 };
+/* Görevler önce kayıtları açar, kayıt seçilince görev listesi gelir */
 $('mMis').onclick = () => {
   audio();
-  sheet('mis');
+  yuvaSil = 0;
+  sheet('yuva');
 };
 $('mar').onclick = $('pick').onclick = () => {
   audio();
@@ -97,7 +105,10 @@ $('ans').onclick = () => {
   audio();
   sheet('ans');
 };
-$('shX').onclick = () => ($('sheet').hidden = true);
+$('shX').onclick = () => {
+  if (shK === 'zor' || shK === 'mis') sheet('yuva');
+  else $('sheet').hidden = true;
+};
 const show = (k, rec, best) => {
   paused = k === 'pause';
   $('kart').hidden = true;
@@ -168,11 +179,7 @@ const show = (k, rec, best) => {
           : S.kind === 'air'
             ? `${S.wave}. dalgaya ulaştın, ${S.kills} uçak düşürdün.`
             : `${S.wave}. üsse ulaştın, ${S.hits} hedef ve ${S.kills} uçak vurdun.`) +
-      (m1
-        ? !S.won && ZO
-          ? ' Zorlanırsan Görevler sayfasından zorluğu düşürebilirsin.'
-          : ''
-        : ` En iyi skorun: ${best}.`);
+      (m1 ? '' : ` En iyi skorun: ${best}.`);
     $('go').textContent = m1 && S.won ? 'Tekrar oyna' : 'Tekrar dene';
   }
   stick.id = null;

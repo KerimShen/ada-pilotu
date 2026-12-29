@@ -3,19 +3,25 @@ const aktK = () => [
   ...['yeni', 'gold', 'own', 'done', 'jet2', 'bomb', 'fz1', 'fz2', 'sev', 'inv', 'gor', 'zor', 'best'],
   ...['air', 'base', 'free', ...Object.keys(MIS)].map(k => 'best-' + k),
   ...Object.keys(MIS).map(k => 'st-' + k),
-  ...Object.keys(MIS).map(k => 'zr-' + k),
 ];
 const aktOz = s => {
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) >>> 0;
   return h.toString(36);
 };
-const aktYaz = () => {
+/* şimdiki kaydın tamamı */
+const aktTopla = () => {
   save();
   store.set('jet2', J.id);
+  store.set('bomb', B.id);
+  store.set('fz1', slots[0].id);
+  store.set('fz2', slots[1] ? slots[1].id : '');
   const o = { gold: Math.round(gold), own: [...own].join(',') };
   for (const k of aktK()) if (store.get(k) !== null) o[k] = store.get(k);
-  const s = btoa(JSON.stringify(o));
+  return o;
+};
+const aktYaz = () => {
+  const s = btoa(JSON.stringify(aktTopla()));
   return `ADA1.${s}.${aktOz(s)}`;
 };
 /* kod bozuksa null; mesaj içinden de bulur, boşlukları atar */
@@ -61,7 +67,7 @@ const aktCiz = () => {
   $('shT').textContent = 'Kaydı aktar';
   $('cards').innerHTML =
     `<div class="c"><div><b>Kaydını gönder</b><p>Altının, uçakların, silahların, seviyelerin ve yıldızların bu kodda. Kopyala, arkadaşına gönder.</p><textarea id="aKod" readonly rows="2"></textarea></div><button id="aKop">Kodu kopyala</button></div>` +
-    `<div class="c"><div><b>Kod yükle</b><p>Sana gelen kodu kutuya yapıştır. Bu telefondaki kaydın yerine geçer.</p><textarea id="aGel" rows="2" placeholder="Kodu buraya yapıştır" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="aMsg" role="status"></p></div><button id="aYuk">Kaydı yükle</button></div>`;
+    `<div class="c"><div><b>Kod yükle</b><p>Sana gelen kodu kutuya yapıştır. Şu an oynadığın kaydın (Kayıt ${yuvaNo}) yerine geçer.</p><textarea id="aGel" rows="2" placeholder="Kodu buraya yapıştır" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="aMsg" role="status"></p></div><button id="aYuk">Kaydı yükle</button></div>`;
   $('aKod').value = aktYaz();
   $('aKod').onfocus = () => $('aKod').select();
   $('aKop').onclick = () => {
@@ -96,7 +102,7 @@ const aktCiz = () => {
     }
     if (!emin) {
       emin = o;
-      $('aMsg').textContent = `Kodda ${fmt(+o.gold)} altın var. Bu telefondaki kayıt silinip bu gelecek.`;
+      $('aMsg').textContent = `Kodda ${fmt(+o.gold)} altın var. Kayıt ${yuvaNo} silinip yerine bu gelecek.`;
       $('aYuk').textContent = 'Eminim, yükle';
       return;
     }

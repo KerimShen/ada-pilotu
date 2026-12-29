@@ -16,7 +16,7 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigato
   document.write('<link rel="manifest" href="manifest.json">');
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
-<link href="css/oyun.css?v=8" rel="stylesheet"><link href="css/site.css?v=8" rel="stylesheet">
+<link href="css/oyun.css?v=9" rel="stylesheet"><link href="css/site.css?v=9" rel="stylesheet">
 </head><body>
 <div id="app">
 <canvas id="view"></canvas><canvas id="over"></canvas><div id="hurt"></div><div id="flash"></div>
@@ -44,8 +44,8 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigato
   <div id="sheet" hidden><header><h2 id="shT"></h2><span id="shG" class="gold"></span><button class="q" id="shX">Kapat</button></header><div id="cards"></div></div></div>
 </div>
 <script src="js/three.min.js"></script>
-<script src="js/ortak/temel.js?v=8"></script>
-<script src="js/site/once.js?v=8"></script>
+<script src="js/ortak/temel.js?v=9"></script>
+<script src="js/site/once.js?v=9"></script>
 <script>
 /* Dosyalar bu sırayla çalışır ve aynı adları paylaşır; sıra önemli.
    Çizim motoru açılmazsa (temel.js) hiçbiri yüklenmez. */
@@ -65,12 +65,12 @@ if (ren)
     'gorevler/baskent-model', 'gorevler/baskent-kale', 'gorevler/baskent',
     'gorevler/savas-model', 'gorevler/savas-ordu', 'gorevler/buyuk-savas',
     'gorevler/final-sahne', 'gorevler/final',
-    'ortak/kartlar', 'ortak/market', 'ortak/aktar',
+    'ortak/kartlar', 'ortak/market', 'ortak/aktar', 'ortak/yuva',
     // ortak: ekran, kontrol, döngü
     'ortak/ekranlar', 'ortak/kontroller', 'ortak/ses', 'ortak/fizik', 'ortak/cizim', 'ortak/hiz', 'ortak/baslat', 'site/sonra',
   ]) {
     const s = document.createElement('script');
-    s.src = 'js/' + f + '.js?v=8';
+    s.src = 'js/' + f + '.js?v=9';
     s.async = false;
     s.onerror = openFail;
     document.body.append(s);

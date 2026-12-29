@@ -1213,8 +1213,7 @@ button:focus-visible {
 #sheet .tabs button {
   background: #ffffff26;
 }
-#sheet .tabs [aria-selected='true'],
-#sheet .tabs [aria-checked='true'] {
+#sheet .tabs [aria-selected='true'] {
   background: var(--paper);
   color: var(--ink);
 }
@@ -1344,18 +1343,60 @@ button:focus-visible {
   white-space: nowrap;
 }
 /* zorluk */
-#shT:has([data-z]) {
+#shT small {
+  margin-left: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+#cards.uc3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.zk {
+  font-size: 15px;
+}
+.zk b {
+  font-size: 26px;
+}
+.yb {
   display: flex;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 8px;
 }
-#shT:has([data-z]) .tabs {
-  flex: 1;
-  max-width: 340px;
-}
-#cards.one .not {
+.yb i {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #17303d;
   color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+/* kayıt yuvaları */
+.yv canvas {
+  width: 100%;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.yv canvas {
+  background: #a3d0dc;
+}
+.yv .iki {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+#sheet .yv .iki button {
+  padding: 0 12px;
+}
+.yv p {
   font-size: 15px;
+  line-height: 1.5;
+}
+#sheet .yv .q {
+  background: #dcd5c4;
 }
 .kuru {
   display: inline-flex;
@@ -1380,4 +1421,15 @@ button:focus-visible {
 .kuru .d {
   stroke: var(--red);
   stroke-width: 1.2;
+}
+#cards .yv,
+#cards .zk {
+  cursor: pointer;
+  min-height: 250px;
+}
+#cards .zk {
+  min-height: 0;
+}
+#sheet .yv .iki .q {
+  min-width: 62px;
 }

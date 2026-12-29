@@ -16,7 +16,7 @@ const ZORLUK = [
     alt: 1,
   },
   {
-    ad: 'Orta',
+    ad: 'Normal',
     d: 'Uçaklar arada tuzak atar, askerler bombadan kaçar.',
     can: 1.1,
     has: 1.15,
@@ -43,7 +43,7 @@ const ZORLUK = [
   },
 ];
 const zorOku = v => (v === null || v === '' || !ZORLUK[+v] ? 1 : +v);
-/* zorSec menüde seçilen, ZO oynanan görevinki: görev sürerken değişmez */
+/* zorSec oynanan kaydın zorluğu (bkz. yuva.js), ZO uçulan görevinki */
 let zorSec = zorOku(store.get('zor')),
   ZO = zorSec,
   Z = ZORLUK[ZO];
@@ -247,7 +247,7 @@ const zekaStep = dt => {
   if (bombs.length) bombaZeka();
   if ((ZK.rt -= dt) > 0) return;
   ZK.rt = 1;
-  /* en yakın uçak önden oyalar; Orta'da yalnız en uzaktaki dolanır */
+  /* en yakın uçak önden oyalar; Normal'de yalnız en uzaktaki dolanır */
   const u = foes.filter(f => alive(f) && f.air && !f.ai && !f.heli && !f.fall);
   u.sort((a, b) => a.p.distanceTo(S.p) - b.p.distanceTo(S.p));
   u.forEach((f, i) => (f.rol = i > 0 && (ZO > 1 || i === u.length - 1)));
