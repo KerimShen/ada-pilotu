@@ -737,7 +737,7 @@ const colArac1 = (o, dt) => {
     }
     if (S.p.distanceTo(o.p) < 520)
       burstFire(o, dt, { R: 520, n: 7, rel: 1.7, sp: 360, spr: 0.08, dmg: 4 }, o.p.clone().setY(o.p.y + 14));
-    if (!S.dead && S.p.distanceTo(o.p) < 700 && gordu(o) && (o.mt -= dt) <= 0 && !missiles.some(m => m.tg === S)) {
+    if (!S.dead && S.p.distanceTo(o.p) < 700 && gordu(o) && (o.mt -= dt) <= 0 && fuzeBos()) {
       o.mt = 9;
       launch(o.p.clone().setY(o.p.y + 22), tmp.copy(S.p).sub(o.p).normalize().setY(0.8), false, S, ED);
       noise(0.7, 700, 0.15);

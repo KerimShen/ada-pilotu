@@ -22,6 +22,9 @@ const ready = () => {
   sheet('mar');
   return false;
 };
+/* Zor'da geçilen görevin rozeti */
+const KURU =
+  '<span class="kuru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 00-8 8c0 2.8 1.4 5 3.5 6.3V20a1 1 0 001 1h7a1 1 0 001-1v-2.7C18.6 16 20 13.8 20 11a8 8 0 00-8-8z"/><circle cx="8.8" cy="11.5" r="2"/><circle cx="15.2" cy="11.5" r="2"/><path class="d" d="M10.5 18v3M13.5 18v3"/></svg>Zor</span>';
 const sheet = k => {
   $('sheet').hidden = false;
   $('sheet').scrollTop = 0;
@@ -31,17 +34,35 @@ const sheet = k => {
   else if (k === 'akt') aktCiz();
   else if (k === 'mar') marCiz();
   else {
-    $('shT').textContent = 'Görevler';
+    /* zorluk tuşları başlığın yanında durur */
+    $('shT').innerHTML =
+      `Görevler<div class="tabs" role="radiogroup" aria-label="Zorluk">${ZORLUK.map((z, i) => `<button role="radio" data-z="${i}" aria-checked="${i === zorSec}">${z.ad}</button>`).join('')}</div>`;
+    $('shT')
+      .querySelectorAll('[data-z]')
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            audio();
+            const y = $('sheet').scrollTop;
+            zorSec = +b.dataset.z;
+            store.set('zor', zorSec);
+            sheet('mis');
+            $('sheet').scrollTop = y;
+          }),
+      );
+    const alt = ZORLUK[zorSec].alt;
     const li = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
-    $('cards').innerHTML = Object.entries(MIS)
-      .map(([k, q]) => {
-        const lock = !openM(k),
-          b = bestStars(k),
-          max = maxOf(k),
-          won = b >= passOf(k);
-        return `<div class="c"><div><b>Görev ${mNo(k)}: ${q.n}</b> ${starRow(b, max)}${lock ? '' : li(q.g)}</div><div>${lock ? '' : q.h + li(q.e)}</div><div><span class="gold">${fmt(won ? q.again : q.first)} ödül${ODS[k] && !own.has(ODS[k]) ? ' + ' + silah(ODS[k]).n : ''}</span><br>${lock ? `Açmak için ${ekD(mNo(k) - 1)} en az ${passOf(Object.keys(MIS)[mNo(k) - 2])} yıldız al` : b >= max ? (max > 1 ? max + ' yıldızla tamamlandı' : 'Tamamlandı') : won ? `${max}. yıldıza ilk seferde ${fmt(q.third)} daha` : 'Uçağın: ' + J.n + (has() ? '' : ' (kilitli)')}</div><button id="${k}go" ${lock ? 'disabled' : ''}>${lock ? 'Kilitli' : 'Göreve çık'}</button></div>`;
-      })
-      .join('');
+    $('cards').innerHTML =
+      `<p class="not">${ZORLUK[zorSec].d}${alt > 1 ? ` Altın %${Math.round((alt - 1) * 100)} fazla.` : ''}</p>` +
+      Object.entries(MIS)
+        .map(([k, q]) => {
+          const lock = !openM(k),
+            b = bestStars(k),
+            max = maxOf(k),
+            won = b >= passOf(k);
+          return `<div class="c"><div><b>Görev ${mNo(k)}: ${q.n}</b> ${starRow(b, max)}${+store.get('zr-' + k) > 1 ? KURU : ''}${lock ? '' : li(q.g)}</div><div>${lock ? '' : q.h + li(q.e)}</div><div><span class="gold">${fmt((won ? q.again : q.first) * alt)} ödül${ODS[k] && !own.has(ODS[k]) ? ' + ' + silah(ODS[k]).n : ''}</span><br>${lock ? `Açmak için ${ekD(mNo(k) - 1)} en az ${passOf(Object.keys(MIS)[mNo(k) - 2])} yıldız al` : b >= max ? (max > 1 ? max + ' yıldızla tamamlandı' : 'Tamamlandı') : won ? `${max}. yıldıza ilk seferde ${fmt(q.third * alt)} daha` : 'Uçağın: ' + J.n + (has() ? '' : ' (kilitli)')}</div><button id="${k}go" ${lock ? 'disabled' : ''}>${lock ? 'Kilitli' : 'Göreve çık'}</button></div>`;
+        })
+        .join('');
     for (const k in MIS)
       $(k + 'go').onclick = () => {
         audio();
@@ -116,7 +137,8 @@ const show = (k, rec, best) => {
   }
   if (k === 'pause') {
     $('ttl').textContent = 'Duraklatıldı';
-    $('txt').textContent = S.kind === 'free' ? 'Serbest uçuş' : 'Skor ' + S.score;
+    $('txt').textContent =
+      S.kind === 'free' ? 'Serbest uçuş' : 'Skor ' + S.score + (S.kind === 'ring' ? '' : ', zorluk: ' + Z.ad);
     $('go').textContent = 'Devam et';
   }
   if (k === 'over') {
@@ -146,7 +168,11 @@ const show = (k, rec, best) => {
           : S.kind === 'air'
             ? `${S.wave}. dalgaya ulaştın, ${S.kills} uçak düşürdün.`
             : `${S.wave}. üsse ulaştın, ${S.hits} hedef ve ${S.kills} uçak vurdun.`) +
-      (m1 ? '' : ` En iyi skorun: ${best}.`);
+      (m1
+        ? !S.won && ZO
+          ? ' Zorlanırsan Görevler sayfasından zorluğu düşürebilirsin.'
+          : ''
+        : ` En iyi skorun: ${best}.`);
     $('go').textContent = m1 && S.won ? 'Tekrar oyna' : 'Tekrar dene';
   }
   stick.id = null;

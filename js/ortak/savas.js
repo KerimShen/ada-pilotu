@@ -23,7 +23,7 @@ const segGap = (a, b, o) =>
   o.ship ? Math.min(gap(a, o), gap(b, o), gap(gM.copy(a).add(b).multiplyScalar(0.5), o)) : segD(a, b, o.p) - o.r;
 const hurtMe = (d, why) => {
   if (S.dead || S.film || S.god || S.mode !== 'fly') return;
-  if (isM() && !why) d *= mission.hurt;
+  if (!why) d *= (isM() ? mission.hurt : 1) * Z.has;
   S.hp -= d;
   S.hurt = Math.min(1, S.hurt + d * 0.06);
   S.shake = Math.max(S.shake, 0.25 + d * 0.02);
@@ -41,7 +41,7 @@ const hit = (o, d) => {
   if (!alive(o)) return;
   /* zirh: true dönerse hasar hedefe geçmez */
   if (o.zirh && o.zirh(o, d)) return;
-  o.hp -= d;
+  o.hp -= d / Z.can;
   o.fl = 0.12;
   if (o.hp > 0) return;
   S.score += o.pt;

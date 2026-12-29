@@ -17,6 +17,7 @@ const shoot = (p, d, sp, own, dmg, life) => {
 };
 const launch = (p, d, own, tg, o) => {
   if (!own && stuns.length && jam(p)) return;
+  if (tg === S) ZK.fz = S.t;
   const m = new T.Mesh(mslG, matV);
   m.scale.setScalar(1.3 * ((o.w && o.w.s) || 1));
   scene.add(m);
@@ -26,7 +27,7 @@ const launch = (p, d, own, tg, o) => {
     d: d.clone().normalize(),
     sp: o.sp0,
     ms: o.ms,
-    mt: o.mt,
+    mt: own ? o.mt : o.mt * Z.mt,
     own,
     tg,
     dmg: o.md,
@@ -49,6 +50,7 @@ const shootAt = (from, A, dmg, spr, sp = 330) => {
 /* hedefin mermi vardığındaki yeri */
 const lead = (from, o, sp, out) => {
   const t = from.distanceTo(o.p) / sp;
+  if (o === S && ZO) return out.copy(S.p).addScaledVector(donusYon(t, t3), S.v * t);
   return o.vel ? out.copy(o.p).addScaledVector(o.vel, t) : out.copy(o.p).addScaledVector(dirOf(o, t3), o.v * t);
 };
 const alive = o => o && o.hp > 0;
@@ -259,5 +261,6 @@ const fireFla = () => {
   const f = { p: S.p.clone(), v: 0, yaw: 0, pit: 0, hp: 1, l: 2 };
   flares.push(f);
   for (const m of missiles) if (!m.own && Math.random() < 0.9) m.tg = f;
+  tuzakGordu();
   noise(0.4, 2600, 0.14);
 };

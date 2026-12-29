@@ -515,16 +515,17 @@ const convoyStep = dt => {
       if (d < 430 * st && gorur(o)) {
         if (!o.bn) o.bn = 5;
         o.bn--;
-        o.gt = o.bn ? 0.12 : 2.2 + Math.random() * 2;
+        o.gt = o.bn ? 0.12 : (2.2 + Math.random() * 2) * Z.rel;
         lead(from, S, 350, tmp).sub(from).normalize();
-        tmp.x += R1(0.13);
-        tmp.y += R1(0.13);
-        tmp.z += R1(0.13);
+        const q = 0.13 * Z.spr;
+        tmp.x += R1(q);
+        tmp.y += R1(q);
+        tmp.z += R1(q);
         shoot(from.addScaledVector(tmp, 5), tmp, 350, false, 2.5, 1.4);
         if (d < 300) noise(0.05, 900, 0.05);
       } else o.gt = 0.5;
     } else if (d < 520 * st && d > 60 && gorur(o)) {
-      o.gt = 5 + Math.random() * 4;
+      o.gt = (5 + Math.random() * 4) * Z.rel;
       lead(from, S, 200, tmp).sub(from).normalize();
       tmp.x += R1(0.09);
       tmp.y += R1(0.09);
@@ -558,6 +559,14 @@ MIS.m2 = {
   kart: ['tir', 'tank', 'zirhheli', 'zirhli', 'roketci', 'asker'],
   start: missionTwo,
   step: convoyStep,
+  /* düşen bombanın altındaki araçlar başka ağaca kaçar */
+  bombaKac: (x, z, R) => {
+    for (const o of M2.v)
+      if (alive(o) && !o.main && Math.hypot(o.p.x - x, o.p.z - z) < R + 8 && Math.random() < (ZO > 1 ? 0.9 : 0.5)) {
+        cover(o, 110);
+        o.v = Math.max(o.v, 10);
+      }
+  },
   left: convoyLeft,
   clear: () => {
     M2 = null;

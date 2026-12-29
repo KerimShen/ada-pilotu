@@ -1213,7 +1213,8 @@ button:focus-visible {
 #sheet .tabs button {
   background: #ffffff26;
 }
-#sheet .tabs [aria-selected='true'] {
+#sheet .tabs [aria-selected='true'],
+#sheet .tabs [aria-checked='true'] {
   background: var(--paper);
   color: var(--ink);
 }
@@ -1341,4 +1342,42 @@ button:focus-visible {
 }
 #jw small {
   white-space: nowrap;
+}
+/* zorluk */
+#shT:has([data-z]) {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+#shT:has([data-z]) .tabs {
+  flex: 1;
+  max-width: 340px;
+}
+#cards.one .not {
+  color: #fff;
+  font-size: 15px;
+}
+.kuru {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 5px;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.kuru svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+.kuru circle {
+  fill: var(--red);
+}
+.kuru .d {
+  stroke: var(--red);
+  stroke-width: 1.2;
 }

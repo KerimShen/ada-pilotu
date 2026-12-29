@@ -612,17 +612,18 @@ const shipGuns = (o, dt, A) => {
   if (d < 500 * st + o.L && (o.gt -= dt) <= 0) {
     if (!o.bn) o.bn = o.main ? 7 : 5;
     o.bn--;
-    o.gt = o.bn ? 0.11 : D.rate + Math.random() * 2;
+    o.gt = o.bn ? 0.11 : (D.rate + Math.random() * 2) * Z.rel;
     const from = onDeck(o, R1(o.L * (o.main ? 1.3 : 0.4)), o.p.y + 8, V());
     lead(from, S, 380, tmp).sub(from).normalize();
-    tmp.x += R1(0.12);
-    tmp.y += R1(0.12);
-    tmp.z += R1(0.12);
+    const q = 0.12 * Z.spr;
+    tmp.x += R1(q);
+    tmp.y += R1(q);
+    tmp.z += R1(q);
     shoot(from.addScaledVector(tmp, 8), tmp, 380, false, 3, 1.5);
     if (d < 330) noise(0.06, 800, 0.06);
   }
-  if (D.sam && d < 880 * st && (o.mt -= dt) <= 0 && !missiles.some(m => m.tg === S)) {
-    o.mt = 17 + Math.random() * 8;
+  if (D.sam && d < 880 * st && (o.mt -= dt) <= 0 && fuzeBos()) {
+    o.mt = (17 + Math.random() * 8) * Z.rel;
     tmp.copy(S.p).sub(o.p).normalize();
     tmp.y += 0.8;
     launch(t3.copy(o.p).setY(o.p.y + 12), tmp, false, S, { ...ED, md: 26 });

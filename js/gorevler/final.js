@@ -487,7 +487,7 @@ const fiRuh = (i, q, no = 0) => {
       burstFire(f, dt, { R: 520, n: 3, rel: 4.2, sp: 330, spr: 0.08, dmg: 4 }, f.p.clone());
       if ((f.mt -= dt) < 0 && fi1.length() > 130) {
         f.mt = 20;
-        if (!missiles.some(m => m.tg === S)) launch(f.p, fi1, false, S, { ...ED, md: 18 });
+        if (fuzeBos()) launch(f.p, fi1, false, S, { ...ED, md: 18 });
       }
       if (S.p.distanceTo(f.p) < r + 3 && S.t > (f.cz || 0)) {
         f.cz = S.t + 1.5;

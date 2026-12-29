@@ -196,7 +196,7 @@ const kaleAi = (f, dt) => {
   }
   if (!f.ana) return;
   const d = S.p.distanceTo(f.p);
-  if (d < 800 && d > 150 && (f.mt -= dt) <= 0 && !missiles.some(m => m.tg === S)) {
+  if (d < 800 && d > 150 && (f.mt -= dt) <= 0 && fuzeBos()) {
     f.mt = 9;
     launch(hkYer(f, [0, 12, 10], V()), tmp.normalize().setY(tmp.y + 0.5), false, S, ED);
     noise(0.7, 700, 0.15);

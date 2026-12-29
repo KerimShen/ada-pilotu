@@ -351,7 +351,7 @@ const bodyAi = (f, dt) => {
     hurtMe(45, "Kara Akrep'e çarptın");
   }
   /* kuyruk iğnesinden güdümlü füze */
-  if ((f.mt -= dt) <= 0 && d < 900 * (J.stl || 1) && !missiles.some(m => m.tg === S)) {
+  if ((f.mt -= dt) <= 0 && d < 900 * (J.stl || 1) && fuzeBos()) {
     f.mt = MB.rage ? 5 : 8;
     launch(onBody({ x: 0, y: 40, z: 38 }, t3), tmp.setY(tmp.y + 60).normalize(), false, S, { ...ED, md: 42 });
     noise(0.7, 700, 0.2);

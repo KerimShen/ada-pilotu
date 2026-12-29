@@ -869,14 +869,7 @@ const kanyonStep = dt => {
     } else if (o.t === 'ksam') {
       const d = o.p.distanceTo(S.p);
       o.m.rotation.y = Math.atan2(o.p.x - S.p.x, o.p.z - S.p.z);
-      if (
-        S.p.y > TAVAN &&
-        d < 620 * (J.stl || 1) &&
-        gorur(o) &&
-        !S.dead &&
-        (o.mt -= dt) <= 0 &&
-        !missiles.some(m => m.tg === S)
-      ) {
+      if (S.p.y > TAVAN && d < 620 * (J.stl || 1) && gorur(o) && !S.dead && (o.mt -= dt) <= 0 && fuzeBos()) {
         o.mt = 11;
         tmp.copy(S.p).sub(o.p).normalize();
         tmp.y += 0.4;

@@ -1,8 +1,9 @@
 /* Kayıt aktarma: altın, uçaklar, füzeler, yıldızlar ve ansiklopedi tek bir koda yazılır, başka telefonda yüklenir. */
 const aktK = () => [
-  ...['yeni', 'gold', 'own', 'done', 'jet2', 'bomb', 'fz1', 'fz2', 'sev', 'inv', 'gor', 'best'],
+  ...['yeni', 'gold', 'own', 'done', 'jet2', 'bomb', 'fz1', 'fz2', 'sev', 'inv', 'gor', 'zor', 'best'],
   ...['air', 'base', 'free', ...Object.keys(MIS)].map(k => 'best-' + k),
   ...Object.keys(MIS).map(k => 'st-' + k),
+  ...Object.keys(MIS).map(k => 'zr-' + k),
 ];
 const aktOz = s => {
   let h = 7;
@@ -45,6 +46,7 @@ const aktYukle = o => {
   slots = [fuz(o.fz1) || FUZ[0], fuz(o.fz2) || null];
   silahYet();
   inv = o.inv === '1';
+  zorSec = zorOku(store.get('zor'));
   setJet(
     Math.max(
       0,

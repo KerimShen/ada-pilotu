@@ -774,7 +774,7 @@ const svUcanAi = (f, dt) => {
   const kol = V(0.56, 1.45, -1.4).applyEuler(f.m.rotation).multiplyScalar(5).add(f.p);
   burstFire(f, dt, { R: 430, n: 7, rel: 2.3, sp: 360, spr: 0.06, dmg: 5 }, kol);
   if (f.rk && (f.mt -= dt) <= 0) {
-    if (uz < 560 && uz > 110 && gordu(f) && !missiles.some(m => m.tg === S)) {
+    if (uz < 560 && uz > 110 && gordu(f) && fuzeBos()) {
       f.mt = 11 + Math.random() * 4;
       launch(kol, tmp.copy(S.p).sub(kol), false, S, { sp0: 60, ms: 124, mt: 1.05, md: 28, blast: 8, l: 6 });
     } else f.mt = 0.7;

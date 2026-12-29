@@ -78,7 +78,7 @@ const manStep = dt => {
     }
     if (S.dead || S.ground || (m.gt -= dt) > 0) continue;
     const from = t3.set(m.x, m.y + 3.4, m.z).clone(),
-      q = m.rk ? 0.05 : 0.085;
+      q = (m.rk ? 0.05 : 0.085) * Z.spr;
     if (m.rk) {
       m.gt = 5 + Math.random() * 5;
       if (d < 420 * st && d > 50 && gordu(m)) {

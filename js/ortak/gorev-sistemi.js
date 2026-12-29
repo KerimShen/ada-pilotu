@@ -16,6 +16,7 @@
      iz()           okla gösterilecek yer ya da null
      huntMen askerleri okla göster
      dam(x, z) bombanın üstünde patladığı çatının yüksekliği
+     bombaKac(x, z, R)   Orta ve Zor'da düşen bombadan kaçacak araçlar (bkz. zeka.js)
      savun          korunan şey; oyuncunun yanlış atışı ona da işler: { q durum, kim, max, can(), pals?, bina?(p, R, d, yer, kal) }
      carp(a, b, d, R), ek(), vurEk(o, d), isin(a, b, d), emp(p, R)   hedef listesinde olmayan küçük düşmanlar (dron sürüsü)
      cevre(p, R, d, yer) oyuncunun ateşi çevreye değince (bkz. savas.js)
@@ -98,7 +99,10 @@ const pay = () => {
     }
     if (S.stars === maxOf(k) && b < maxOf(k)) g += Q.third;
     if (S.stars > b) store.set('st-' + k, S.stars);
+    /* görevin geçildiği en yüksek zorluk */
+    if (S.won && ZO > (+store.get('zr-' + k) || 0)) store.set('zr-' + k, ZO);
   }
+  g = Math.round(g * Z.alt);
   gold += g;
   save();
   return g;

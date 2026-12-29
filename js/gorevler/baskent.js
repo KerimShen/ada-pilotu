@@ -306,7 +306,7 @@ const baAskAi = (f, dt) => {
   const kol = V(0.56, 1.45, -1.4).applyEuler(f.m.rotation).multiplyScalar(f.m.scale.x).add(f.p);
   burstFire(f, dt, { R: 440, n: f.kac ? 6 : 8, rel: f.kac ? 1.7 : 1.9, sp: 370, spr: 0.055, dmg: f.kac ? 3 : 5 }, kol);
   if (!f.kac && f.i % 2 && (f.mt -= dt) <= 0) {
-    if (uz < 560 && uz > 90 && gordu(f) && !missiles.some(m => m.tg === S)) {
+    if (uz < 560 && uz > 90 && gordu(f) && fuzeBos()) {
       f.mt = 9 + Math.random() * 4;
       launch(kol, tmp.copy(S.p).sub(kol), false, S, { sp0: 60, ms: 126, mt: 1.05, md: 28, blast: 8, l: 6 });
     } else f.mt = 0.7;

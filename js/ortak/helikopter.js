@@ -73,9 +73,17 @@ const heliStep = (f, dt) => {
     wx = (ux * w - uz * f.side * 0.7) * 36;
     wz = (uz * w + ux * f.side * 0.7) * 36;
   }
+  const sk = ZO && P === S ? heliZeka(f, dt) : null;
+  if (sk) {
+    const x = sk.x - f.p.x,
+      z = sk.z - f.p.z,
+      h = Math.max(20, Math.hypot(x, z));
+    wx = (x / h) * 44;
+    wz = (z / h) * 44;
+  }
   const ty = Math.max(
-      ground(f.p.x + f.vel.x * 2, f.p.z + f.vel.z * 2) + 38,
-      f.st === 'up' ? 60 : P === S ? clamp(S.p.y * 0.85, f.h, f.top) : f.h,
+      ground(f.p.x + f.vel.x * 2, f.p.z + f.vel.z * 2) + (sk ? 16 : 38),
+      sk ? sk.y : f.st === 'up' ? 60 : P === S ? clamp(S.p.y * 0.85, f.h, f.top) : f.h,
     ),
     k = Math.min(1, dt * 1.3);
   f.vel.x = lerp(f.vel.x, wx, k);
@@ -92,13 +100,14 @@ const heliStep = (f, dt) => {
   if (Math.abs(e) < 0.4 && d < 430 * st && (P !== S || gordu(f)) && (f.gt -= dt) <= 0) {
     if (!f.bn) f.bn = 8;
     f.bn--;
-    f.gt = f.bn ? 0.1 : 2 + Math.random() * 1.5;
+    f.gt = f.bn ? 0.1 : (2 + Math.random() * 1.5) * Z.rel;
     if (P !== S) shootAt(f.p.clone(), P, 3, 0.07);
     else {
       lead(f.p, S, 360, tmp).sub(f.p).normalize();
-      tmp.x += R1(0.055);
-      tmp.y += R1(0.055);
-      tmp.z += R1(0.055);
+      const q = 0.055 * Z.spr;
+      tmp.x += R1(q);
+      tmp.y += R1(q);
+      tmp.z += R1(q);
       shoot(t3.copy(f.p).addScaledVector(tmp, 8), tmp, 360, false, f.strong ? 4 : 2.5, 1.4);
     }
     if (d < 320) noise(0.05, 900, 0.06);
@@ -110,9 +119,9 @@ const heliStep = (f, dt) => {
     d < 620 * st &&
     d > 140 &&
     (P !== S || gordu(f)) &&
-    !missiles.some(m => m.tg === P)
+    (P === S ? fuzeBos() : !missiles.some(m => m.tg === P))
   ) {
-    f.mt = f.strong ? 9 : 13;
+    f.mt = (f.strong ? 9 : 13) * Z.rel;
     tmp.copy(P.p).sub(f.p).normalize();
     launch(f.p, tmp, false, P, { ...ED, md: f.strong ? 28 : 22 });
     noise(0.6, 800, 0.12);

@@ -13,6 +13,7 @@ const place = air => {
   snap = true;
 };
 const start = (kind, keep) => {
+  zorTak(zorSec);
   S.kind = kind;
   wipe();
   clearFoes();

@@ -10,15 +10,17 @@ const burstFire = (o, dt, w, from) => {
   }
   if (!o.bn) o.bn = w.n;
   o.bn--;
-  o.gt = o.bn ? 0.11 : w.rel * (1 + Math.random() * 0.7);
+  o.gt = o.bn ? 0.11 : w.rel * (1 + Math.random() * 0.7) * Z.rel;
   lead(from, S, w.sp, tmp).sub(from).normalize();
-  tmp.x += R1(w.spr);
-  tmp.y += R1(w.spr);
-  tmp.z += R1(w.spr);
+  const q = w.spr * Z.spr;
+  tmp.x += R1(q);
+  tmp.y += R1(q);
+  tmp.z += R1(q);
   shoot(t3.copy(from).addScaledVector(tmp, 6), tmp, w.sp, false, w.dmg, 1.6);
   if (d < 330) noise(0.05, 900, 0.05);
 };
 const enemies = dt => {
+  zekaStep(dt);
   for (const f of foes) {
     if (f.fl > 0) f.fl -= dt;
     if (f.hp <= 0 && f.fall) f.fall(f, dt);
@@ -71,9 +73,18 @@ const enemies = dt => {
         sp *= 1.08;
       }
       if (d > 900) sp *= 1.35;
+      if (ZO && !S.dead && !S.ground) {
+        zy.want = want;
+        zy.wp = wp;
+        zy.sp = sp;
+        ucakZeka(f, dt, d, face, meD, zy);
+        want = zy.want;
+        wp = zy.wp;
+        sp = zy.sp;
+      }
       const e = wrap(want - f.yaw);
       f.bank = lerp(f.bank, clamp(e * 2.2, -1.15, 1.15), Math.min(1, dt * 2.6));
-      f.yaw += f.bank * f.turn * dt * 0.9;
+      f.yaw += f.bank * f.turn * dt * 0.9 * Z.don;
       const g = Math.max(ground(f.p.x, f.p.z), ground(f.p.x + t2.x * 140, f.p.z + t2.z * 140));
       wp = clamp(wp, -0.45, 0.5);
       if (f.p.y < g + 45) wp = 0.5;
@@ -83,12 +94,12 @@ const enemies = dt => {
       f.p.y = Math.max(f.p.y, ground(f.p.x, f.p.z) + 14);
       if (!S.dead && !S.ground) {
         if (f.st === 'go' && face > 0.965 && d < 430 && gordu(f)) {
-          if ((f.gt -= dt) <= 0) {
+          if ((f.gt -= dt) <= 0 && atesSira(f)) {
             if (!f.bn) f.bn = f.ace ? 9 : 6;
             f.bn--;
-            f.gt = f.bn ? 0.09 : 1.6 + Math.random() * 1.4;
+            f.gt = f.bn ? 0.09 : (1.6 + Math.random() * 1.4) * Z.rel;
             lead(f.p, S, 380, tmp).sub(f.p).normalize();
-            const q = f.ace ? 0.028 : 0.045;
+            const q = (f.ace ? 0.028 : 0.045) * Z.spr;
             tmp.x += R1(q);
             tmp.y += R1(q);
             tmp.z += R1(q);
@@ -104,9 +115,9 @@ const enemies = dt => {
           d < 650 &&
           d > 180 &&
           gordu(f) &&
-          !missiles.some(m => m.tg === S)
+          fuzeBos()
         ) {
-          f.mt = f.ace ? 9 : 15;
+          f.mt = (f.ace ? 9 : 15) * Z.rel;
           launch(f.p, t2, false, S, ED);
         }
         if (d < 7) {
@@ -152,16 +163,23 @@ const enemies = dt => {
     if (o.t === 'aa' && d < 620 * (J.stl || 1) && gordu(o) && (o.gt -= dt) <= 0) {
       if (!o.bn) o.bn = 6;
       o.bn--;
-      o.gt = o.bn ? 0.12 : 1.9 + Math.random() * 1.5;
-      lead(o.p, S, 360, tmp).sub(o.p).normalize();
-      tmp.x += R1(0.075);
-      tmp.y += R1(0.075);
-      tmp.z += R1(0.075);
+      o.gt = o.bn ? 0.12 : (1.9 + Math.random() * 1.5) * Z.rel;
+      lead(o.p, S, 360, tmp);
+      /* Zor'da mermiler uçuş yolunun önüne duvar gibi dizilir */
+      if (ZO > 1) {
+        tmp.addScaledVector(fwd, S.v * (o.bn - 2) * 0.12);
+        if (!o.bn) nobet(o);
+      }
+      tmp.sub(o.p).normalize();
+      const q = 0.075 * Z.spr;
+      tmp.x += R1(q);
+      tmp.y += R1(q);
+      tmp.z += R1(q);
       shoot(t3.copy(o.p).addScaledVector(tmp, 10), tmp, 360, false, (mission && mission.aaDmg) || 4, 1.8);
       if (d < 350) noise(0.06, 800, 0.07);
     }
-    if (o.t === 'sam' && d < 850 * (J.stl || 1) && gordu(o) && (o.mt -= dt) <= 0 && !missiles.some(m => m.tg === S)) {
-      o.mt = 12;
+    if (o.t === 'sam' && d < 850 * (J.stl || 1) && gordu(o) && (o.mt -= dt) <= 0 && fuzeBos()) {
+      o.mt = 12 * Z.rel;
       tmp.copy(S.p).sub(o.p).normalize();
       tmp.y += 0.6;
       launch(t3.copy(o.p).setY(18), tmp, false, S, ED);

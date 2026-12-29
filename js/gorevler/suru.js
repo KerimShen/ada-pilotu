@@ -879,7 +879,7 @@ const kovanAi = (f, dt) => {
       .setY(K.p.y - 26)
       .clone(),
   );
-  if ((f.mt -= dt) < 0 && !missiles.some(m => m.tg === S) && S.p.distanceTo(K.p) < 700) {
+  if ((f.mt -= dt) < 0 && fuzeBos() && S.p.distanceTo(K.p) < 700) {
     f.mt = 12;
     launch(t3.copy(K.p).setY(K.p.y + 42), V(0, 1, 0), false, S, { ...ED, md: 60 });
   }
