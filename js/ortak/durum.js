@@ -20,8 +20,22 @@ const save = () => {
   store.set('gold', Math.round(gold));
   store.set('own', [...own].join(','));
   store.set('done', [...done].join(','));
+  store.set('sev', [...own].map(id => id + '-' + (sev[id] || 1)).join(','));
 };
-if (store.get('gold') === null) save();
+/* seviyeler (seviye.js): 'kartal-3,roket-2'. Seviyelerden önceki kayıtta eldekiler 4 olur, yani güçleri aynı kalır */
+const SEV_M = 5;
+const sevOku = (s, eski) => {
+  const r = {};
+  if (s)
+    for (const x of s.split(',')) {
+      const [id, n] = x.split('-');
+      if (id) r[id] = clamp(Math.round(+n) || 1, 1, SEV_M);
+    }
+  else if (eski) for (const id of own) r[id] = 4;
+  return r;
+};
+let sev = sevOku(store.get('sev'), store.get('gold') !== null);
+if (!store.get('sev')) save();
 const BOMBS = [
   {
     id: 'std',
@@ -50,7 +64,7 @@ const BOMBS = [
     id: 'delici',
     cost: 50000,
     n: 'Sığınak delici',
-    d: 'Tek hedefe çok ağır hasar. Tam isabetle santrali tek vuruşta yıkar.',
+    d: 'Tek hedefe çok ağır hasar. Santrallere ve sığınaklara karşı.',
     c: 6,
     rel: 4.5,
     dmg: 520,

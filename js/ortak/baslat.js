@@ -146,7 +146,7 @@ const boot = d => {
   setJet(
     Math.max(
       0,
-      JETS.findIndex(j => j.id === store.get('jet2')),
+      JETS.findIndex(j => j.id === store.get('jet2') && own.has(j.id)),
     ),
   );
   silahYet();

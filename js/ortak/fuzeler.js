@@ -106,9 +106,9 @@ const fuz = id => FUZ.find(f => f.id === id && own.has(id));
 let slots = [fuz(store.get('fz1')) || FUZ[0], fuz(store.get('fz2')) || null];
 /* q yuvasındaki füzenin değerleri; standart füze uçağa göre değişir */
 const wp = (q = S.sl) => {
-  const f = slots[q];
+  const f = slots[q] || FUZ[0];
   return f !== FUZ[0]
-    ? f
+    ? sevFuze(f)
     : { ...f, mc: J.mc, rel: J.rel, md: J.md, ms: J.ms, mt: J.mt, blast: J.blast, range: J.range, l: 5.5 };
 };
 const misFill = () => {

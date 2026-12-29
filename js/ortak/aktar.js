@@ -1,6 +1,6 @@
 /* Kayıt aktarma: altın, uçaklar, füzeler, yıldızlar ve ansiklopedi tek bir koda yazılır, başka telefonda yüklenir. */
 const aktK = () => [
-  ...['yeni', 'gold', 'own', 'done', 'jet2', 'bomb', 'fz1', 'fz2', 'inv', 'gor', 'best'],
+  ...['yeni', 'gold', 'own', 'done', 'jet2', 'bomb', 'fz1', 'fz2', 'sev', 'inv', 'gor', 'best'],
   ...['air', 'base', 'free', ...Object.keys(MIS)].map(k => 'best-' + k),
   ...Object.keys(MIS).map(k => 'st-' + k),
 ];
@@ -37,10 +37,11 @@ const aktYukle = o => {
   gold = Math.max(0, +o.gold);
   own = new Set(l('own').concat(HEP));
   done = new Set(l('done'));
+  sev = sevOku(o.sev, true);
   save();
   gorulen.clear();
   l('gor').forEach(id => KART[id] && gorulen.add(id));
-  B = BOMBS.find(b => b.id === o.bomb && own.has(b.id)) || BOMBS[0];
+  bombaTak(o.bomb);
   slots = [fuz(o.fz1) || FUZ[0], fuz(o.fz2) || null];
   silahYet();
   inv = o.inv === '1';
@@ -57,7 +58,7 @@ const aktYukle = o => {
 const aktCiz = () => {
   $('shT').textContent = 'Kaydı aktar';
   $('cards').innerHTML =
-    `<div class="c"><div><b>Kaydını gönder</b><p>Altının, uçakların, füzelerin ve yıldızların bu kodda. Kopyala, arkadaşına gönder.</p><textarea id="aKod" readonly rows="2"></textarea></div><button id="aKop">Kodu kopyala</button></div>` +
+    `<div class="c"><div><b>Kaydını gönder</b><p>Altının, uçakların, silahların, seviyelerin ve yıldızların bu kodda. Kopyala, arkadaşına gönder.</p><textarea id="aKod" readonly rows="2"></textarea></div><button id="aKop">Kodu kopyala</button></div>` +
     `<div class="c"><div><b>Kod yükle</b><p>Sana gelen kodu kutuya yapıştır. Bu telefondaki kaydın yerine geçer.</p><textarea id="aGel" rows="2" placeholder="Kodu buraya yapıştır" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="aMsg" role="status"></p></div><button id="aYuk">Kaydı yükle</button></div>`;
   $('aKod').value = aktYaz();
   $('aKod').onfocus = () => $('aKod').select();

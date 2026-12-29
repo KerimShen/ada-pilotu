@@ -409,10 +409,11 @@ kartS.add(new T.HemisphereLight(0xe8f4ff, 0x9a7b5c, 0.8));
 const kartL = new T.DirectionalLight(0xfff0d0, 0.9);
 kartL.position.set(-0.5, 0.9, -0.7);
 kartS.add(kartL);
-const kartResim = id => {
+const kartResim = id => modelResim(id, KART[id].g, KART[id].b);
+const modelResim = (id, kur, b) => {
   if (kartR[id]) return kartR[id];
   const N = 640,
-    m = KART[id].g(),
+    m = kur(),
     c = document.createElement('canvas'),
     rt = new T.WebGLRenderTarget(N, N),
     px = new Uint8Array(N * N * 4),
@@ -436,7 +437,7 @@ const kartResim = id => {
     if (w < 0.95) break;
     D *= 1.09;
   }
-  if (KART[id].b) D /= KART[id].b;
+  if (b) D /= b;
   kartC.position.copy(o).addScaledVector(d, D);
   const a = ren.getClearAlpha(),
     k = ren.getClearColor(new T.Color());
@@ -450,13 +451,13 @@ const kartResim = id => {
   rt.dispose();
   kartS.remove(m);
   /* satırlar ters gelir; yarıya küçültünce kenarlar yumuşar */
-  const b = document.createElement('canvas'),
+  const h = document.createElement('canvas'),
     I = new ImageData(N, N);
   for (let y = 0; y < N; y++) I.data.set(px.subarray((N - 1 - y) * N * 4, (N - y) * N * 4), y * N * 4);
-  b.width = b.height = N;
-  b.getContext('2d').putImageData(I, 0, 0);
+  h.width = h.height = N;
+  h.getContext('2d').putImageData(I, 0, 0);
   c.width = c.height = N / 2;
-  c.getContext('2d').drawImage(b, 0, 0, N / 2, N / 2);
+  c.getContext('2d').drawImage(h, 0, 0, N / 2, N / 2);
   return (kartR[id] = c);
 };
 const gorulen = new Set((store.get('gor') || '').split(',').filter(Boolean));

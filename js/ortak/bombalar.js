@@ -63,7 +63,7 @@ const napalmYak = b => {
     m.position.set(x, ground(x, z) + 0.9, z);
     m.scale.setScalar(0.1);
     scene.add(m);
-    atesler.push({ m, p: m.position, t: -q * 0.12, vt: 0, sm: 0 });
+    atesler.push({ m, p: m.position, k: b.b.dmg / 90, t: -q * 0.12, vt: 0, sm: 0 });
   }
   while (atesler.length > 20) scene.remove(atesler.shift().m);
   noise(1.6, 700, 0.35);
@@ -93,7 +93,7 @@ const atesStep = dt => {
     if ((a.vt -= dt) <= 0) {
       a.vt = 0.35;
       cevre(a.p, 14, 7, true);
-      for (const o of targets()) if (!o.air && gap(a.p, o) < 15) hit(o, 19);
+      for (const o of targets()) if (!o.air && gap(a.p, o) < 15) hit(o, 19 * a.k);
       for (const m of men)
         if (m.st !== 'dead' && Math.hypot(m.x - a.p.x, m.z - a.p.z) < 20 && Math.abs(m.y - a.p.y) < 12) killMan(m, a.p);
     }

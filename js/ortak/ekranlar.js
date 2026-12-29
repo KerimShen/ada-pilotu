@@ -2,131 +2,35 @@
 const invText = () => ($('inv').textContent = inv ? 'Kol geriye: burun yukarı' : 'Kol yukarı: burun yukarı');
 const fine = matchMedia('(pointer:fine)').matches;
 const has = () => own.has(J.id);
+/* ana menüdeki seçim kartı: seçili uçak ve takılı silahlar; dokununca Market açılır */
 const jetUI = () => {
-  $('fuz').textContent =
-    'Füze seç: ' +
-    slots
-      .map(f => f && (f.a === 'Füze' ? 'Standart' : f.a))
-      .filter(Boolean)
-      .join(' + ');
-  $('jn').textContent = J.n;
+  const n = f => `${f === FUZ[0] ? 'Standart' : f.a} <small>Sv ${sevOf(f === FUZ[0] ? J.id : f.id)}</small>`,
+    satirlar = [['Füze', slots.filter(Boolean).map(n).join(' + ')]];
+  if (J.bomb) satirlar.push(['Bomba', `${B.n} <small>Sv ${sevOf(B.id)}</small>`]);
+  $('jn').innerHTML = J.n + sevPul(sevOf(J.id));
   $('jd').textContent = J.d;
-  $('jw').textContent = J.bomb
-    ? `${bombMax()} ${B.n.toLocaleLowerCase('tr')}, ${J.mc} füze`
-    : `${J.gun}, ${J.mc} ${J.mis}`;
-  const ok = has();
+  $('jw').innerHTML = satirlar.map(([a, b]) => `<div><span>${a}</span>${b}</div>`).join('');
   $('gold').textContent = $('shG').textContent = fmt(gold);
-  if (!ok)
-    $('jn').insertAdjacentHTML(
-      'afterbegin',
-      '<svg class="i" style="display:inline" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4"/></svg>',
-    );
-  hullM.color.setHex(ok || S.mode === 'fly' ? 0xffffff : 0x8b9299);
-  $('buy').hidden = ok && !J.bomb;
-  $('buy').innerHTML = ok ? 'Bomba seç' : J.odul ? 'Final<br>ödülü' : 'Satın al<br>' + fmt(J.cost);
-  $('stats').innerHTML = ['Hız', 'Çeviklik', 'Zırh']
-    .map((n, i) => `<div>${n}<i><i style="width:${J.st[i] * 100}%"></i></i></div>`)
-    .join('');
-};
-const pick = d => {
-  setJet(ji + d);
-  store.set('jet2', J.id);
-  jetUI();
+  ucakResim($('jr'), J);
+  $('mar').className = marHazir() ? 'nk' : '';
 };
 const cash = () => [880, 1175, 1568].forEach((f, i) => tone(f, 0.2, i * 0.07));
-$('buy').onclick = () => {
-  audio();
-  if (has()) {
-    sheet('bomb');
-    return;
-  }
-  if (J.odul) {
-    $('txt').textContent = odulYaz();
-    return;
-  }
-  if (gold < J.cost) {
-    $('txt').textContent = `Altının yetmiyor. ${fmt(J.cost - gold)} altın daha lazım.`;
-    return;
-  }
-  gold -= J.cost;
-  own.add(J.id);
-  save();
-  jetUI();
-  cash();
-  $('txt').textContent = J.n + ' artık senin.';
-};
-const odulYaz = () => `${J.n} satılmaz. Görev ${mNo('final')} bitince senin olur.`;
+/* seçili uçak hep senindir (bkz. baslat.js); yine de kilitliyse Market açılır */
 const ready = () => {
   if (has()) return true;
-  $('sheet').hidden = true;
-  $('txt').textContent = J.odul ? odulYaz() : `${J.n} kilitli. Önce ${fmt(J.cost)} altına satın al.`;
-  tone(200, 0.2, 0, 'square', 0.08);
+  marT = 'ucak';
+  sheet('mar');
   return false;
 };
 const sheet = k => {
   $('sheet').hidden = false;
   $('sheet').scrollTop = 0;
   $('shG').textContent = fmt(gold);
-  $('cards').className = k === 'mis' || k === 'akt' ? 'one' : k === 'ans' ? 'ans' : '';
+  $('cards').className = k === 'mis' || k === 'akt' ? 'one' : k === 'ans' ? 'ans' : k === 'mar' ? 'mar ' + marT : '';
   if (k === 'ans') ansCiz();
   else if (k === 'akt') aktCiz();
-  else if (k === 'bomb') {
-    $('shT').textContent = 'Bombalar';
-    $('cards').innerHTML = BOMBS.map(
-      (b, i) =>
-        `<div class="c"><b>${b.n}</b><p>${b.d}</p><span>${Math.max(1, Math.round(b.c * (J.bomb || 1)))} adet</span><button data-b="${i}" ${yeniK && !own.has(b.id) ? 'disabled' : ''} class="${B === b ? 'q' : ''}">${B === b ? 'Takılı' : own.has(b.id) ? 'Tak' : yeniK ? silahYer(b.id) : fmt(b.cost) + ' altın'}</button></div>`,
-    ).join('');
-    document.querySelectorAll('[data-b]').forEach(
-      e =>
-        (e.onclick = () => {
-          const b = BOMBS[+e.dataset.b];
-          if (!own.has(b.id)) {
-            if (yeniK) return;
-            if (gold < b.cost) {
-              e.textContent = 'Altın yetmiyor';
-              return;
-            }
-            gold -= b.cost;
-            own.add(b.id);
-            cash();
-          }
-          B = b;
-          store.set('bomb', b.id);
-          save();
-          jetUI();
-          sheet('bomb');
-        }),
-    );
-  } else if (k === 'fuze') {
-    $('shT').textContent = 'Füzeler (iki çeşit tak)';
-    $('cards').innerHTML = FUZ.map(
-      (f, i) =>
-        `<div class="c"><b>${f.n}</b><p>${f.d}</p><span>${f.laz ? f.laz + ' saniyelik şarj' : (f.mc || J.mc) + ' atım'}</span>${own.has(f.id) || !f.cost ? `<div class="two">${[0, 1].map(q => `<button data-f="${i}" data-q="${q}" class="${slots[q] === f ? 'q' : ''}">${slots[q] === f ? q + 1 + '. takılı' : q + 1 + '. yuva'}</button>`).join('')}</div>` : `<button data-f="${i}" ${yeniK ? 'disabled' : ''}>${yeniK ? silahYer(f.id) : fmt(f.cost) + ' altın'}</button>`}</div>`,
-    ).join('');
-    document.querySelectorAll('[data-f]').forEach(
-      e =>
-        (e.onclick = () => {
-          const f = FUZ[+e.dataset.f];
-          if (e.dataset.q) equip(+e.dataset.q, f);
-          else {
-            if (yeniK) return;
-            if (gold < f.cost) {
-              e.textContent = 'Altın yetmiyor';
-              return;
-            }
-            gold -= f.cost;
-            own.add(f.id);
-            cash();
-            if (slots[1] !== f) equip(1, f);
-          }
-          save();
-          jetUI();
-          const y = $('sheet').scrollTop;
-          sheet('fuze');
-          $('sheet').scrollTop = y;
-        }),
-    );
-  } else {
+  else if (k === 'mar') marCiz();
+  else {
     $('shT').textContent = 'Görevler';
     const li = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
     $('cards').innerHTML = Object.entries(MIS)
@@ -160,9 +64,9 @@ $('mMis').onclick = () => {
   audio();
   sheet('mis');
 };
-$('fuz').onclick = () => {
+$('mar').onclick = $('pick').onclick = () => {
   audio();
-  sheet('fuze');
+  if ($('sheet').hidden) sheet('mar');
 };
 $('akt').onclick = () => {
   audio();
@@ -173,8 +77,6 @@ $('ans').onclick = () => {
   sheet('ans');
 };
 $('shX').onclick = () => ($('sheet').hidden = true);
-$('prev').onclick = () => pick(-1);
-$('next').onclick = () => pick(1);
 const show = (k, rec, best) => {
   paused = k === 'pause';
   $('kart').hidden = true;
@@ -188,7 +90,10 @@ const show = (k, rec, best) => {
   $('gold').hidden = k === 'pause';
   $('sheet').hidden = true;
   $('fin').hidden = true;
-  $('fuz').hidden = k === 'pause';
+  $('mar').hidden = k === 'pause';
+  /* ana menüde Görevler'in hemen altında durur */
+  $('mMis').style.order = k === 'menu' ? -2 : '';
+  $('mar').style.order = k === 'menu' ? -1 : '';
   $('deg').hidden = !slots[1];
   $('stz').hidden = !isM();
   $('res').hidden = !(k === 'over' && isM());
@@ -207,7 +112,7 @@ const show = (k, rec, best) => {
     $('ttl').textContent = 'Ada Pilotu';
     $('txt').textContent = fine
       ? 'Oklar: yön. Boşluk: ateş. F: füze. C: füze değiştir. G: tuzak. B: bomba. V: vizör. Shift ve Ctrl: gaz.'
-      : 'Uçağını seç, görevini başlat. Altınla uçak al, görev geçtikçe yeni silahlar aç.';
+      : 'Görev geç, altın kazan. Marketten uçak al, uçağını ve silahlarını güçlendir.';
   }
   if (k === 'pause') {
     $('ttl').textContent = 'Duraklatıldı';

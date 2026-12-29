@@ -842,7 +842,7 @@ plane.rotation.order = 'YXZ';
 scene.add(plane);
 const setJet = i => {
   ji = (i + JETS.length) % JETS.length;
-  J = JETS[ji];
+  J = sevUcak(JETS[ji]);
   hull.geometry = J.g;
   prop.visible = !!J.prop;
   flames.forEach((f, q) => {

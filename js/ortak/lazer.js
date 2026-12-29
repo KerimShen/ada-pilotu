@@ -72,8 +72,9 @@ const lazBas = () => {
 };
 /* şarj: ateş ederken boşalır, bırakınca dolar */
 const lazSarj = dt => {
-  const w = slots.find(q => q && q.laz);
-  if (!w) return;
+  const y = slots.findIndex(q => q && q.laz);
+  if (y < 0) return;
+  const w = wp(y);
   const at = lazTut && !!wp().laz && !S.dead && !S.ground && S.le > 0;
   if (at) {
     if (!S.laz) {
